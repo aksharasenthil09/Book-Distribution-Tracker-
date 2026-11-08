@@ -1,0 +1,41 @@
+# Credentials and machine-local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Python and packaging
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+build/
+dist/
+*.egg-info/
+*.exe
+*.spec
+# Private exports, dumps, and generated reports
+exports/
+backups/
+private/
+*.csv
+*.xlsx
+*.sql.gz
+*.dump
+*.log
+# Tools and operating system
+.idea/
+.vscode/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+
+# Temporary verification and editor files
+.verification*
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
