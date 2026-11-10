@@ -127,13 +127,48 @@ Foreign keys enforce references to existing students and items. A **unique `(Stu
 
 **Note:** MySQL Server is a separate prerequisite; a packaged Windows executable does not necessarily install or configure MySQL. Check the full User Guide for operational instructions.
 
+## Testing and Validation
+
+The Book Distribution Tracker was tested to verify its functionality, reliability, and database connectivity.
+
+### Features Tested
+
+- Student Management – Add, update, search, and delete student records.
+- Item Management – Add, update, search, and delete book and item records.
+- Individual Distribution – Record and update items collected by students.
+- Bulk Distribution – Distribute items to multiple students.
+- Search Student – Retrieve student details and collection records.
+- Pending Collections – Identify students with outstanding items.
+- Reports – Generate distribution summaries and statistics.
+- MySQL Connectivity – Verify database connections, queries, and data retrieval.
+- Application Navigation – Verify that all modules and buttons function correctly.
+- Windows Executable – Verify that the packaged `.exe` launches and operates correctly.
+
+### Testing Environment
+
+- Operating System: Windows 10
+- Programming Language: Python
+- Database: MySQL Server 8.0
+- Interface: Tkinter
+- Deployment: Standalone Windows executable (.exe)
+
+The application was also tested on a separate Windows 10 computer with MySQL Server installed.
+
+### Testing Outcome
+
+All major features were tested and confirmed to be functioning correctly. Student records, item management, distribution operations, pending collections, and reports were verified.
+
+The packaged Windows executable was also tested successfully.
+
+**Final Status: Testing completed successfully. All major modules are working as expected in the configured environment.**
+
 
 ## Documentation
 
 - [User Guide (PDF)](USER%20GUIDE.pdf) — module walkthroughs and screenshots.
 - [Technical Documentation (PDF)](TECHNICAL%20DOCUMENTATION.pdf) — source structure, schema, architecture, and implementation details.
 
----
+
 
 **Developed by Akshara Senthil**  
 *CBSE Class XII · Informatics Practices (065) · 2026–27*
