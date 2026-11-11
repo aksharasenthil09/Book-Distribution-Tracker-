@@ -4,9 +4,6 @@ from tkinter import ttk, messagebox
 import mysql.connector
 
 
-# ==================================================
-# PURPLE THEME
-# ==================================================
 
 BG = "#F7F3FC"
 HEADER = "#4A2C6F"
@@ -16,16 +13,10 @@ WHITE = "#FFFFFF"
 TEXT = "#3B2F4A"
 
 
-# ==================================================
-# DATABASE CONNECTION
-# ==================================================
 
 from database import get_connection
 
 
-# ==================================================
-# ITEM MANAGEMENT WINDOW
-# ==================================================
 
 def open_item_management():
 
@@ -36,9 +27,6 @@ def open_item_management():
 
     selected_item_id = None
 
-    # ==================================================
-    # CLEAR FORM
-    # ==================================================
 
     def clear_fields():
 
@@ -54,9 +42,6 @@ def open_item_management():
             item_table.selection()
         )
 
-    # ==================================================
-    # DISPLAY ITEMS
-    # ==================================================
 
     def display_items(rows):
 
@@ -70,9 +55,6 @@ def open_item_management():
                 values=row
             )
 
-    # ==================================================
-    # VIEW ALL ITEMS
-    # ==================================================
 
     def load_items():
 
@@ -104,9 +86,6 @@ def open_item_management():
             cursor.close()
             connection.close()
 
-    # ==================================================
-    # VALIDATION
-    # ==================================================
 
     def get_form_data():
 
@@ -151,9 +130,6 @@ def open_item_management():
             category
         )
 
-    # ==================================================
-    # DUPLICATE CHECK
-    # ==================================================
 
     def duplicate_item_exists(
         item_name,
@@ -194,9 +170,6 @@ def open_item_management():
             cursor.close()
             connection.close()
 
-    # ==================================================
-    # ADD ITEM
-    # ==================================================
 
     def add_item():
 
@@ -255,9 +228,6 @@ def open_item_management():
                 str(error)
             )
 
-    # ==================================================
-    # SELECT ITEM
-    # ==================================================
 
     def select_item(event):
 
@@ -282,9 +252,6 @@ def open_item_management():
         subject_combo.set(values[3])
         category_combo.set(values[4])
 
-    # ==================================================
-    # EDIT ITEM
-    # ==================================================
 
     def edit_item():
 
@@ -359,9 +326,6 @@ def open_item_management():
                 str(error)
             )
 
-    # ==================================================
-    # DELETE ITEM
-    # ==================================================
 
     def delete_item():
 
@@ -413,7 +377,6 @@ def open_item_management():
                 WHERE ItemID = %s
             """, (selected_item_id,))
 
-            # Then delete the item.
             cursor.execute("""
                 DELETE FROM Items
                 WHERE ItemID = %s
@@ -447,9 +410,6 @@ def open_item_management():
             if connection:
                 connection.close()
 
-    # ==================================================
-    # SEARCH ITEMS
-    # ==================================================
 
     def search_items():
 
@@ -508,9 +468,6 @@ def open_item_management():
             if connection:
                 connection.close()
 
-    # ==================================================
-    # FILTER ITEMS
-    # ==================================================
 
     def apply_filter():
 
@@ -565,9 +522,6 @@ def open_item_management():
             if connection:
                 connection.close()
 
-    # ==================================================
-    # HEADER
-    # ==================================================
 
     header = tk.Frame(
         window,
@@ -586,9 +540,6 @@ def open_item_management():
         fg=WHITE
     ).pack(pady=22)
 
-    # ==================================================
-    # ITEM FORM
-    # ==================================================
 
     form_frame = tk.LabelFrame(
         window,
@@ -714,9 +665,6 @@ def open_item_management():
         padx=8
     )
 
-    # ==================================================
-    # ACTION BUTTONS
-    # ==================================================
 
     action_frame = tk.Frame(
         window,
@@ -752,9 +700,6 @@ def open_item_management():
             padx=5
         )
 
-    # ==================================================
-    # SEARCH AND FILTER
-    # ==================================================
 
     search_frame = tk.LabelFrame(
         window,
@@ -882,9 +827,6 @@ def open_item_management():
         padx=5
     )
 
-    # ==================================================
-    # ITEM TABLE
-    # ==================================================
 
     table_frame = tk.Frame(
         window,
@@ -962,9 +904,6 @@ def open_item_management():
     load_items()
 
 
-# ==================================================
-# RUN DIRECTLY
-# ==================================================
 
 if __name__ == "__main__":
 

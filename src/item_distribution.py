@@ -4,9 +4,6 @@ import mysql.connector
 from datetime import date
 
 
-# =========================================================
-# PURPLE THEME
-# =========================================================
 
 BG = "#F7F3FC"
 HEADER = "#4A2C6F"
@@ -16,16 +13,10 @@ WHITE = "#FFFFFF"
 TEXT = "#3B2F4A"
 
 
-# =========================================================
-# DATABASE CONNECTION
-# =========================================================
 
 from database import get_connection
 
 
-# =========================================================
-# BULK / ITEM DISTRIBUTION WINDOW
-# =========================================================
 
 def open_item_distribution():
 
@@ -37,9 +28,6 @@ def open_item_distribution():
     selected_item_id = None
     student_vars = {}
 
-    # -----------------------------------------------------
-    # HELPERS
-    # -----------------------------------------------------
 
     def clear_student_list():
 
@@ -80,9 +68,6 @@ def open_item_distribution():
 
         update_counts()
 
-    # -----------------------------------------------------
-    # LOAD ITEMS
-    # -----------------------------------------------------
 
     def load_items():
 
@@ -125,9 +110,6 @@ def open_item_distribution():
 
         item_combo["values"] = item_options
 
-    # -----------------------------------------------------
-    # LOAD APPLICABLE STUDENTS
-    # -----------------------------------------------------
 
     def load_students():
 
@@ -257,9 +239,6 @@ def open_item_distribution():
 
         load_existing_status()
 
-    # -----------------------------------------------------
-    # LOAD EXISTING DISTRIBUTION STATUS
-    # -----------------------------------------------------
 
     def load_existing_status():
 
@@ -295,9 +274,6 @@ def open_item_distribution():
 
         update_counts()
 
-    # -----------------------------------------------------
-    # SAVE DISTRIBUTION
-    # -----------------------------------------------------
 
     def save_distribution():
 
@@ -432,9 +408,6 @@ def open_item_distribution():
             cursor.close()
             connection.close()
 
-    # =====================================================
-    # HEADER
-    # =====================================================
 
     header = tk.Frame(
         window,
@@ -455,9 +428,6 @@ def open_item_distribution():
         pady=20
     )
 
-    # =====================================================
-    # ITEM SELECTION
-    # =====================================================
 
     selection_frame = tk.LabelFrame(
         window,
@@ -516,9 +486,6 @@ def open_item_distribution():
         padx=8
     )
 
-    # =====================================================
-    # ITEM DETAILS
-    # =====================================================
 
     details_frame = tk.LabelFrame(
         window,
@@ -608,9 +575,6 @@ def open_item_distribution():
         sticky="w"
     )
 
-    # =====================================================
-    # STUDENT LIST
-    # =====================================================
 
     list_frame = tk.LabelFrame(
         window,
@@ -692,9 +656,6 @@ def open_item_distribution():
         padx=10
     )
 
-    # =====================================================
-    # SCROLLABLE STUDENT AREA
-    # =====================================================
 
     canvas_frame = tk.Frame(
         list_frame,
@@ -768,9 +729,6 @@ def open_item_distribution():
     load_items()
 
 
-# =========================================================
-# RUN DIRECTLY
-# =========================================================
 
 if __name__ == "__main__":
 

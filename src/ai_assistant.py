@@ -3,9 +3,6 @@ from tkinter import ttk, messagebox
 import mysql.connector
 
 
-# -----------------------------
-# Theme
-# -----------------------------
 
 BG = "#F7F3FC"
 HEADER = "#4A2C6F"
@@ -15,16 +12,10 @@ WHITE = "#FFFFFF"
 TEXT = "#3B2F4A"
 
 
-# -----------------------------
-# Database Connection
-# -----------------------------
 
 from database import get_connection
 
 
-# -----------------------------
-# AI Query Assistant
-# -----------------------------
 
 def open_ai_assistant():
 
@@ -34,9 +25,6 @@ def open_ai_assistant():
     window.configure(bg=BG)
     window.minsize(750, 550)
 
-    # -----------------------------
-    # Header
-    # -----------------------------
 
     header = tk.Frame(
         window,
@@ -62,9 +50,6 @@ def open_ai_assistant():
     ).pack()
 
 
-    # -----------------------------
-    # Information
-    # -----------------------------
 
     info_frame = tk.Frame(
         window,
@@ -100,9 +85,6 @@ def open_ai_assistant():
     ).pack(anchor="w", pady=(5, 0))
 
 
-    # -----------------------------
-    # Query Frame
-    # -----------------------------
 
     query_frame = tk.Frame(
         window,
@@ -141,9 +123,6 @@ def open_ai_assistant():
     )
 
 
-    # -----------------------------
-    # Result Area
-    # -----------------------------
 
     result_frame = tk.LabelFrame(
         window,
@@ -185,9 +164,6 @@ def open_ai_assistant():
     )
 
 
-    # -----------------------------
-    # Display Result
-    # -----------------------------
 
     def display_result(text):
 
@@ -210,9 +186,6 @@ def open_ai_assistant():
         )
 
 
-    # -----------------------------
-    # Execute Query
-    # -----------------------------
 
     def process_query():
 
@@ -237,9 +210,6 @@ def open_ai_assistant():
             cursor = connection.cursor()
 
 
-            # --------------------------------
-            # Total students
-            # --------------------------------
 
             if (
                 "how many students" in question_lower
@@ -259,9 +229,6 @@ def open_ai_assistant():
                 )
 
 
-            # --------------------------------
-            # Pending books
-            # --------------------------------
 
             elif (
                 "pending" in question_lower
@@ -285,9 +252,6 @@ def open_ai_assistant():
                 )
 
 
-            # --------------------------------
-            # Collected books
-            # --------------------------------
 
             elif (
                 "collected" in question_lower
@@ -311,9 +275,6 @@ def open_ai_assistant():
                 )
 
 
-            # --------------------------------
-            # Grade-specific pending books
-            # --------------------------------
 
             elif (
                 "pending" in question_lower
@@ -363,9 +324,6 @@ def open_ai_assistant():
                     )
 
 
-            # --------------------------------
-            # Student-specific collected books
-            # --------------------------------
 
             elif (
                 "collected" in question_lower
@@ -473,9 +431,6 @@ def open_ai_assistant():
                         )
 
 
-            # --------------------------------
-            # Books pending today / collection
-            # --------------------------------
 
             elif (
                 "today" in question_lower
@@ -500,9 +455,6 @@ def open_ai_assistant():
                 )
 
 
-            # --------------------------------
-            # Total distribution records
-            # --------------------------------
 
             elif (
                 "total" in question_lower
@@ -527,9 +479,6 @@ def open_ai_assistant():
                 )
 
 
-            # --------------------------------
-            # Unknown question
-            # --------------------------------
 
             else:
 
@@ -557,9 +506,6 @@ def open_ai_assistant():
             )
 
 
-    # -----------------------------
-    # Ask Button
-    # -----------------------------
 
     ask_button = tk.Button(
         query_frame,
@@ -581,9 +527,6 @@ def open_ai_assistant():
     )
 
 
-    # -----------------------------
-    # Bottom Buttons
-    # -----------------------------
 
     bottom_frame = tk.Frame(
         window,
@@ -640,9 +583,6 @@ def open_ai_assistant():
     )
 
 
-    # -----------------------------
-    # Enter Key
-    # -----------------------------
 
     query_entry.bind(
         "<Return>",
@@ -652,9 +592,6 @@ def open_ai_assistant():
     query_entry.focus()
 
 
-# -----------------------------
-# Test the Module Directly
-# -----------------------------
 
 if __name__ == "__main__":
 

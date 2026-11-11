@@ -3,9 +3,6 @@ from tkinter import ttk, messagebox
 import mysql.connector
 
 
-# -----------------------------
-# Theme
-# -----------------------------
 
 BG = "#F7F3FC"
 HEADER = "#4A2C6F"
@@ -15,16 +12,10 @@ WHITE = "#FFFFFF"
 TEXT = "#3B2F4A"
 
 
-# -----------------------------
-# Database Connection
-# -----------------------------
 
 from database import get_connection
 
 
-# -----------------------------
-# Search Student Window
-# -----------------------------
 
 def open_search_student():
 
@@ -34,9 +25,6 @@ def open_search_student():
     window.configure(bg=BG)
     window.minsize(950, 600)
 
-    # -----------------------------
-    # Header
-    # -----------------------------
 
     header = tk.Frame(
         window,
@@ -62,9 +50,6 @@ def open_search_student():
     ).pack()
 
 
-    # -----------------------------
-    # Search Frame
-    # -----------------------------
 
     search_frame = tk.Frame(
         window,
@@ -99,9 +84,6 @@ def open_search_student():
     )
 
 
-    # -----------------------------
-    # Search Button
-    # -----------------------------
 
     search_button = tk.Button(
         search_frame,
@@ -119,9 +101,6 @@ def open_search_student():
     search_button.pack(side="left")
 
 
-    # -----------------------------
-    # Student Details Frame
-    # -----------------------------
 
     details_frame = tk.LabelFrame(
         window,
@@ -139,7 +118,6 @@ def open_search_student():
     )
 
 
-    # Variables
     name_var = tk.StringVar()
     admission_var = tk.StringVar()
     grade_var = tk.StringVar()
@@ -148,7 +126,6 @@ def open_search_student():
     combination_var = tk.StringVar()
 
 
-    # Student Name
     tk.Label(
         details_frame,
         text="Student Name:",
@@ -166,7 +143,6 @@ def open_search_student():
     ).grid(row=0, column=1, sticky="w", padx=5, pady=5)
 
 
-    # Admission Number
     tk.Label(
         details_frame,
         text="Admission No.:",
@@ -184,7 +160,6 @@ def open_search_student():
     ).grid(row=0, column=3, sticky="w", padx=5, pady=5)
 
 
-    # Grade
     tk.Label(
         details_frame,
         text="Grade:",
@@ -202,7 +177,6 @@ def open_search_student():
     ).grid(row=1, column=1, sticky="w", padx=5, pady=5)
 
 
-    # Section
     tk.Label(
         details_frame,
         text="Section:",
@@ -220,7 +194,6 @@ def open_search_student():
     ).grid(row=1, column=3, sticky="w", padx=5, pady=5)
 
 
-    # Roll Number
     tk.Label(
         details_frame,
         text="Roll Number:",
@@ -238,7 +211,6 @@ def open_search_student():
     ).grid(row=2, column=1, sticky="w", padx=5, pady=5)
 
 
-    # Subject Combination
     tk.Label(
         details_frame,
         text="Subject Combination:",
@@ -256,9 +228,6 @@ def open_search_student():
     ).grid(row=2, column=3, sticky="w", padx=5, pady=5)
 
 
-    # -----------------------------
-    # Summary
-    # -----------------------------
 
     summary_label = tk.Label(
         window,
@@ -274,9 +243,6 @@ def open_search_student():
     )
 
 
-    # -----------------------------
-    # History Table
-    # -----------------------------
 
     table_frame = tk.Frame(
         window,
@@ -319,7 +285,6 @@ def open_search_student():
     )
 
 
-    # Headings
     tree.heading("ItemName", text="Item")
     tree.heading("Category", text="Category")
     tree.heading("Status", text="Status")
@@ -328,7 +293,6 @@ def open_search_student():
     tree.heading("ReceiverName", text="Receiver Name")
 
 
-    # Column widths
     tree.column("ItemName", width=250, anchor="w")
     tree.column("Category", width=130, anchor="center")
     tree.column("Status", width=100, anchor="center")
@@ -362,9 +326,6 @@ def open_search_student():
     )
 
 
-    # -----------------------------
-    # Search Function
-    # -----------------------------
 
     def search_student():
 
@@ -378,7 +339,6 @@ def open_search_student():
             return
 
 
-        # Clear old data
         name_var.set("")
         admission_var.set("")
         grade_var.set("")
@@ -396,7 +356,6 @@ def open_search_student():
             cursor = connection.cursor()
 
 
-            # Search student
             student_query = """
                 SELECT
                     StudentID,
@@ -456,7 +415,6 @@ def open_search_student():
             ) = student
 
 
-            # Display student details
             name_var.set(student_name)
             admission_var.set(admission_number)
             grade_var.set(grade)
@@ -465,9 +423,6 @@ def open_search_student():
             combination_var.set(subject_combination)
 
 
-            # -----------------------------
-            # Collection History Query
-            # -----------------------------
 
             history_query = """
                 SELECT
@@ -494,7 +449,6 @@ def open_search_student():
             history = cursor.fetchall()
 
 
-            # Display collection history
             for row in history:
                 tree.insert(
                     "",
@@ -536,25 +490,18 @@ def open_search_student():
             )
 
 
-    # -----------------------------
-    # Search Button
-    # -----------------------------
 
     search_button.config(
         command=search_student
     )
 
 
-    # Press Enter to Search
     search_entry.bind(
         "<Return>",
         lambda event: search_student()
     )
 
 
-    # -----------------------------
-    # Bottom Buttons
-    # -----------------------------
 
     bottom_frame = tk.Frame(
         window,
@@ -604,9 +551,6 @@ def open_search_student():
     )
 
 
-    # -----------------------------
-    # Clear Function
-    # -----------------------------
 
     def clear_search():
 
@@ -634,13 +578,9 @@ def open_search_student():
     )
 
 
-    # Put cursor in search box
     search_entry.focus()
 
 
-# -----------------------------
-# Test the Module Directly
-# -----------------------------
 
 if __name__ == "__main__":
 

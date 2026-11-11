@@ -4,9 +4,6 @@ import mysql.connector
 from datetime import date
 
 
-# =========================================================
-# PURPLE THEME
-# =========================================================
 
 BG = "#F7F3FC"
 HEADER = "#4A2C6F"
@@ -16,16 +13,10 @@ WHITE = "#FFFFFF"
 TEXT = "#3B2F4A"
 
 
-# =========================================================
-# DATABASE CONNECTION
-# =========================================================
 
 from database import get_connection
 
 
-# =========================================================
-# STUDENT DISTRIBUTION WINDOW
-# =========================================================
 
 def open_student_distribution():
 
@@ -41,9 +32,6 @@ def open_student_distribution():
 
     item_vars = {}
 
-    # =====================================================
-    # HELPER FUNCTIONS
-    # =====================================================
 
     def update_counts():
 
@@ -87,9 +75,6 @@ def open_student_distribution():
         roll_value.config(text="-")
         subject_value.config(text="-")
 
-    # =====================================================
-    # SEARCH STUDENT
-    # =====================================================
 
     def search_student():
 
@@ -186,9 +171,6 @@ def open_student_distribution():
 
         load_applicable_items()
 
-    # =====================================================
-    # LOAD APPLICABLE ITEMS
-    # =====================================================
 
     def load_applicable_items():
 
@@ -272,9 +254,6 @@ def open_student_distribution():
 
         load_existing_status()
 
-    # =====================================================
-    # LOAD PREVIOUS DISTRIBUTION STATUS
-    # =====================================================
 
     def load_existing_status():
 
@@ -311,9 +290,6 @@ def open_student_distribution():
 
         update_counts()
 
-    # =====================================================
-    # SAVE DISTRIBUTION
-    # =====================================================
 
     def save_distribution():
 
@@ -452,9 +428,6 @@ def open_student_distribution():
             cursor.close()
             connection.close()
 
-    # =====================================================
-    # HEADER
-    # =====================================================
 
     header = tk.Frame(
         window,
@@ -475,9 +448,6 @@ def open_student_distribution():
         pady=20
     )
 
-    # =====================================================
-    # SEARCH FRAME
-    # =====================================================
 
     search_frame = tk.LabelFrame(
         window,
@@ -534,9 +504,6 @@ def open_student_distribution():
         padx=8
     )
 
-    # =====================================================
-    # STUDENT DETAILS
-    # =====================================================
 
     details_frame = tk.LabelFrame(
         window,
@@ -644,9 +611,6 @@ def open_student_distribution():
 
     subject_value.grid(row=2, column=3, sticky="w")
 
-    # =====================================================
-    # APPLICABLE ITEMS
-    # =====================================================
 
     item_frame = tk.LabelFrame(
         window,
@@ -665,9 +629,6 @@ def open_student_distribution():
         pady=(5, 10)
     )
 
-    # =====================================================
-    # CONTROL ROW
-    # =====================================================
 
     control_frame = tk.Frame(
         item_frame,
@@ -707,7 +668,6 @@ def open_student_distribution():
         padx=5
     )
 
-    # Smaller Save Distribution button
     tk.Button(
         control_frame,
         text="Save Distribution",
@@ -739,9 +699,6 @@ def open_student_distribution():
         padx=10
     )
 
-    # =====================================================
-    # SCROLLABLE ITEM LIST
-    # =====================================================
 
     list_container = tk.Frame(
         item_frame,
@@ -813,9 +770,6 @@ def open_student_distribution():
     )
 
 
-# =========================================================
-# RUN DIRECTLY FOR TESTING
-# =========================================================
 
 if __name__ == "__main__":
 

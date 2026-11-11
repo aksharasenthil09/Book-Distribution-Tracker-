@@ -9,9 +9,6 @@ from google import genai
 from gemini_config import GEMINI_API_KEY, GEMINI_MODEL
 
 
-# -----------------------------
-# Theme
-# -----------------------------
 
 BG = "#F7F3FC"
 HEADER = "#4A2C6F"
@@ -21,16 +18,10 @@ WHITE = "#FFFFFF"
 TEXT = "#3B2F4A"
 
 
-# -----------------------------
-# Database Connection
-# -----------------------------
 
 from database import get_connection
 
 
-# ============================================================
-# AI DISTRIBUTION INSIGHTS
-# ============================================================
 
 def open_ai_insights():
 
@@ -39,7 +30,6 @@ def open_ai_insights():
         connection = get_connection()
         cursor = connection.cursor()
 
-        # Overall statistics
         cursor.execute("""
             SELECT
                 COUNT(*),
@@ -54,7 +44,6 @@ def open_ai_insights():
         collected = result[1] or 0
         pending = result[2] or 0
 
-        # Grade-wise statistics
         cursor.execute("""
             SELECT
                 s.Grade,
@@ -86,7 +75,6 @@ def open_ai_insights():
             collected / total
         ) * 100
 
-        # Prepare grade information
         grade_data = ""
 
         for row in grade_rows:
@@ -112,9 +100,6 @@ def open_ai_insights():
                 f"{rate:.1f}% collection rate.\n"
             )
 
-        # -----------------------------
-        # Gemini Prompt
-        # -----------------------------
 
         prompt = f"""
 You are analysing data from a school book distribution tracker.
@@ -166,9 +151,6 @@ FORMATTING RULES:
 - Do not invent reasons for pending books.
 """
 
-        # -----------------------------
-        # Connect to Gemini
-        # -----------------------------
 
         if not GEMINI_API_KEY:
             messagebox.showinfo("AI Insights", "Set GEMINI_API_KEY in your local .env file to enable AI insights.")
@@ -183,16 +165,12 @@ FORMATTING RULES:
             contents=prompt
         )
 
-        # -----------------------------
-        # AI Results Window
-        # -----------------------------
 
         ai_window = tk.Toplevel()
         ai_window.title("AI Distribution Insights")
         ai_window.geometry("800x550")
         ai_window.configure(bg=BG)
 
-        # Header
         ai_header = tk.Frame(
             ai_window,
             bg=HEADER,
@@ -221,7 +199,6 @@ FORMATTING RULES:
             fg=WHITE
         ).pack()
 
-        # Text area
         text_frame = tk.Frame(
             ai_window,
             bg=BG
@@ -269,13 +246,11 @@ FORMATTING RULES:
             yscrollcommand=scrollbar.set
         )
 
-        # Insert AI response
         text_box.insert(
             "1.0",
             response.text.strip()
         )
 
-        # Format headings
         heading_names = [
             "OVERALL STATUS",
             "GRADE-WISE OBSERVATIONS",
@@ -319,7 +294,6 @@ FORMATTING RULES:
             state="disabled"
         )
 
-        # Close button
         tk.Button(
             ai_window,
             text="Close",
@@ -352,9 +326,6 @@ FORMATTING RULES:
         )
 
 
-# ============================================================
-# REPORTS AND CHARTS
-# ============================================================
 
 def open_reports():
 
@@ -364,9 +335,6 @@ def open_reports():
     window.configure(bg=BG)
     window.minsize(950, 600)
 
-    # -----------------------------
-    # Header
-    # -----------------------------
 
     header = tk.Frame(
         window,
@@ -397,9 +365,6 @@ def open_reports():
     ).pack()
 
 
-    # -----------------------------
-    # Summary Frame
-    # -----------------------------
 
     summary_frame = tk.Frame(
         window,
@@ -434,9 +399,6 @@ def open_reports():
     )
 
 
-    # -----------------------------
-    # Summary Cards
-    # -----------------------------
 
     cards = [
         ("Total Students", total_students_var),
@@ -491,9 +453,6 @@ def open_reports():
         )
 
 
-    # -----------------------------
-    # Chart Frame
-    # -----------------------------
 
     chart_frame = tk.LabelFrame(
         window,
@@ -512,9 +471,6 @@ def open_reports():
     )
 
 
-    # -----------------------------
-    # Database Statistics
-    # -----------------------------
 
     def load_statistics():
 
@@ -600,9 +556,6 @@ def open_reports():
             )
 
 
-    # -----------------------------
-    # Grade-wise Chart
-    # -----------------------------
 
     def grade_chart():
 
@@ -719,9 +672,6 @@ def open_reports():
             )
 
 
-    # -----------------------------
-    # Collected vs Pending Chart
-    # -----------------------------
 
     def status_chart():
 
@@ -788,9 +738,6 @@ def open_reports():
             )
 
 
-    # -----------------------------
-    # Category-wise Chart
-    # -----------------------------
 
     def category_chart():
 
@@ -873,9 +820,6 @@ def open_reports():
             )
 
 
-    # -----------------------------
-    # Chart Buttons
-    # -----------------------------
 
     tk.Button(
         chart_frame,
@@ -934,9 +878,6 @@ def open_reports():
     )
 
 
-    # -----------------------------
-    # Report Table
-    # -----------------------------
 
     table_frame = tk.LabelFrame(
         window,
@@ -1035,9 +976,6 @@ def open_reports():
     )
 
 
-    # -----------------------------
-    # Grade Summary
-    # -----------------------------
 
     def load_grade_summary():
 
@@ -1123,9 +1061,6 @@ def open_reports():
             )
 
 
-    # -----------------------------
-    # Bottom Buttons
-    # -----------------------------
 
     bottom_frame = tk.Frame(
         window,
@@ -1178,17 +1113,11 @@ def open_reports():
     )
 
 
-    # -----------------------------
-    # Initial Load
-    # -----------------------------
 
     load_statistics()
     load_grade_summary()
 
 
-# -----------------------------
-# Direct Testing
-# -----------------------------
 
 if __name__ == "__main__":
 

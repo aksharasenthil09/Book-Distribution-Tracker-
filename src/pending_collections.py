@@ -3,9 +3,6 @@ from tkinter import ttk, messagebox
 import mysql.connector
 
 
-# -----------------------------
-# Theme
-# -----------------------------
 
 BG = "#F7F3FC"
 HEADER = "#4A2C6F"
@@ -15,16 +12,10 @@ WHITE = "#FFFFFF"
 TEXT = "#3B2F4A"
 
 
-# -----------------------------
-# Database Connection
-# -----------------------------
 
 from database import get_connection
 
 
-# -----------------------------
-# Pending Collections Window
-# -----------------------------
 
 def open_pending_collections():
 
@@ -34,9 +25,6 @@ def open_pending_collections():
     window.configure(bg=BG)
     window.minsize(950, 550)
 
-    # -----------------------------
-    # Header
-    # -----------------------------
 
     header = tk.Frame(window, bg=HEADER, height=75)
     header.pack(fill="x")
@@ -58,15 +46,11 @@ def open_pending_collections():
     ).pack()
 
 
-    # -----------------------------
-    # Filter Frame
-    # -----------------------------
 
     filter_frame = tk.Frame(window, bg=BG)
     filter_frame.pack(fill="x", padx=25, pady=(20, 10))
 
 
-    # Grade
     tk.Label(
         filter_frame,
         text="Grade:",
@@ -87,7 +71,6 @@ def open_pending_collections():
     grade_combo.grid(row=0, column=1, padx=(0, 25), pady=5)
 
 
-    # Section
     tk.Label(
         filter_frame,
         text="Section:",
@@ -108,7 +91,6 @@ def open_pending_collections():
     section_combo.grid(row=0, column=3, padx=(0, 25), pady=5)
 
 
-    # Refresh Button
     refresh_button = tk.Button(
         filter_frame,
         text="Refresh",
@@ -125,9 +107,6 @@ def open_pending_collections():
     refresh_button.grid(row=0, column=4, padx=5)
 
 
-    # -----------------------------
-    # Summary
-    # -----------------------------
 
     summary_label = tk.Label(
         window,
@@ -139,15 +118,11 @@ def open_pending_collections():
     summary_label.pack(anchor="w", padx=25, pady=(5, 10))
 
 
-    # -----------------------------
-    # Table Frame
-    # -----------------------------
 
     table_frame = tk.Frame(window, bg=BG)
     table_frame.pack(fill="both", expand=True, padx=25, pady=5)
 
 
-    # Scrollbars
     vertical_scrollbar = ttk.Scrollbar(
         table_frame,
         orient="vertical"
@@ -159,7 +134,6 @@ def open_pending_collections():
     )
 
 
-    # Treeview
     columns = (
         "StudentName",
         "AdmissionNumber",
@@ -179,7 +153,6 @@ def open_pending_collections():
     )
 
 
-    # Column headings
     tree.heading("StudentName", text="Student Name")
     tree.heading("AdmissionNumber", text="Admission No.")
     tree.heading("Grade", text="Grade")
@@ -189,7 +162,6 @@ def open_pending_collections():
     tree.heading("DateCollected", text="Date Collected")
 
 
-    # Column widths
     tree.column("StudentName", width=190, anchor="w")
     tree.column("AdmissionNumber", width=130, anchor="center")
     tree.column("Grade", width=70, anchor="center")
@@ -199,7 +171,6 @@ def open_pending_collections():
     tree.column("DateCollected", width=120, anchor="center")
 
 
-    # Scrollbar configuration
     vertical_scrollbar.config(command=tree.yview)
     horizontal_scrollbar.config(command=tree.xview)
 
@@ -209,13 +180,9 @@ def open_pending_collections():
     tree.pack(fill="both", expand=True)
 
 
-    # -----------------------------
-    # Load Pending Collections
-    # -----------------------------
 
     def load_pending_collections():
 
-        # Clear existing rows
         for row in tree.get_children():
             tree.delete(row)
 
@@ -245,12 +212,10 @@ def open_pending_collections():
 
             parameters = []
 
-            # Grade filter
             if grade != "All":
                 query += " AND s.Grade = %s"
                 parameters.append(grade)
 
-            # Section filter
             if section != "All":
                 query += " AND s.Section = %s"
                 parameters.append(section)
@@ -284,9 +249,6 @@ def open_pending_collections():
             )
 
 
-    # -----------------------------
-    # Button / Filter Actions
-    # -----------------------------
 
     refresh_button.config(command=load_pending_collections)
 
@@ -301,9 +263,6 @@ def open_pending_collections():
     )
 
 
-    # -----------------------------
-    # Bottom Buttons
-    # -----------------------------
 
     bottom_frame = tk.Frame(window, bg=BG)
     bottom_frame.pack(fill="x", padx=25, pady=15)
@@ -326,16 +285,10 @@ def open_pending_collections():
     close_button.pack(side="right")
 
 
-    # -----------------------------
-    # Initial Load
-    # -----------------------------
 
     load_pending_collections()
 
 
-# -----------------------------
-# Test the module directly
-# -----------------------------
 
 if __name__ == "__main__":
 

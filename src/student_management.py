@@ -3,9 +3,6 @@ from tkinter import ttk, messagebox
 import mysql.connector
 
 
-# --------------------------------------------------
-# PURPLE THEME
-# --------------------------------------------------
 
 BG = "#F7F3FC"
 HEADER = "#4A2C6F"
@@ -15,16 +12,10 @@ WHITE = "#FFFFFF"
 TEXT = "#3B2F4A"
 
 
-# --------------------------------------------------
-# DATABASE CONNECTION
-# --------------------------------------------------
 
 from database import get_connection
 
 
-# --------------------------------------------------
-# STUDENT MANAGEMENT WINDOW
-# --------------------------------------------------
 
 def open_student_management():
 
@@ -35,9 +26,6 @@ def open_student_management():
 
     selected_student_id = None
 
-    # --------------------------------------------------
-    # GENERAL FUNCTIONS
-    # --------------------------------------------------
 
     def clear_fields():
 
@@ -57,9 +45,6 @@ def open_student_management():
             student_table.selection()
         )
 
-    # --------------------------------------------------
-    # DISPLAY STUDENTS
-    # --------------------------------------------------
 
     def display_students(rows):
 
@@ -73,9 +58,6 @@ def open_student_management():
                 values=row
             )
 
-    # --------------------------------------------------
-    # VIEW ALL
-    # --------------------------------------------------
 
     def load_students():
 
@@ -114,9 +96,6 @@ def open_student_management():
             if connection:
                 connection.close()
 
-    # --------------------------------------------------
-    # VALIDATION
-    # --------------------------------------------------
 
     def get_form_data():
 
@@ -168,9 +147,6 @@ def open_student_management():
             subject
         )
 
-    # --------------------------------------------------
-    # ADD STUDENT
-    # --------------------------------------------------
 
     def add_student():
 
@@ -233,9 +209,6 @@ def open_student_management():
             if connection:
                 connection.close()
 
-    # --------------------------------------------------
-    # SELECT STUDENT FROM TABLE
-    # --------------------------------------------------
 
     def select_student(event):
 
@@ -269,9 +242,6 @@ def open_student_management():
 
         subject_combo.set(values[6])
 
-    # --------------------------------------------------
-    # EDIT STUDENT
-    # --------------------------------------------------
 
     def edit_student():
 
@@ -350,9 +320,6 @@ def open_student_management():
             if connection:
                 connection.close()
 
-    # --------------------------------------------------
-    # DELETE STUDENT - CORRECTED
-    # --------------------------------------------------
 
     def delete_student():
 
@@ -407,7 +374,6 @@ def open_student_management():
                 WHERE StudentID = %s
             """, (selected_student_id,))
 
-            # Delete the student after removing dependent records.
             cursor.execute("""
                 DELETE FROM Students
                 WHERE StudentID = %s
@@ -439,9 +405,6 @@ def open_student_management():
             if connection:
                 connection.close()
 
-    # --------------------------------------------------
-    # SEARCH
-    # --------------------------------------------------
 
     def search_students():
 
@@ -503,9 +466,6 @@ def open_student_management():
             if connection:
                 connection.close()
 
-    # --------------------------------------------------
-    # FILTER
-    # --------------------------------------------------
 
     def apply_filter():
 
@@ -561,9 +521,6 @@ def open_student_management():
             if connection:
                 connection.close()
 
-    # --------------------------------------------------
-    # HEADER
-    # --------------------------------------------------
 
     header = tk.Frame(
         window,
@@ -582,9 +539,6 @@ def open_student_management():
         fg=WHITE
     ).pack(pady=22)
 
-    # --------------------------------------------------
-    # STUDENT FORM
-    # --------------------------------------------------
 
     form_frame = tk.LabelFrame(
         window,
@@ -746,9 +700,6 @@ def open_student_management():
         padx=8
     )
 
-    # --------------------------------------------------
-    # ACTION BUTTONS
-    # --------------------------------------------------
 
     action_frame = tk.Frame(
         window,
@@ -784,9 +735,6 @@ def open_student_management():
             padx=5
         )
 
-    # --------------------------------------------------
-    # SEARCH + FILTER AREA
-    # --------------------------------------------------
 
     search_frame = tk.LabelFrame(
         window,
@@ -903,9 +851,6 @@ def open_student_management():
         padx=5
     )
 
-    # --------------------------------------------------
-    # STUDENT TABLE
-    # --------------------------------------------------
 
     table_frame = tk.Frame(
         window,
@@ -987,9 +932,6 @@ def open_student_management():
     load_students()
 
 
-# --------------------------------------------------
-# RUN DIRECTLY FOR TESTING
-# --------------------------------------------------
 
 if __name__ == "__main__":
 
