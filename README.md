@@ -9,11 +9,13 @@
 
 ![Book Distribution Tracker main dashboard](screenshots/dashboard.png)
 
-##  Why I built it
+## Why I built it
 
-Distributing books across Grades 9–12 requires matching students to eligible items, keeping collection records accurate, and finding outstanding collections. I built this Windows desktop application to bring these workflows into one interface backed by a relational database.
+At my school, students sometimes misplace their book lists or find it difficult to keep track of which textbooks and educational materials they have collected. For school staff, distributing books across Grades 9–12 involves maintaining accurate student-wise records, identifying pending collections, and ensuring that students receive the appropriate materials.
 
-**The goal:** make it easier for school staff to maintain student and item records, process individual or group distributions, and review collection progress without juggling separate manual records.
+I developed the **Digital Book Distribution Tracker** to address this practical problem. The application brings student management, item records, individual and bulk distribution, collection histories, and pending collections into a single interface backed by a relational database.
+
+My goal was to reduce confusion caused by misplaced book lists, simplify administrative work, and make school book distribution more organised, accurate, and efficient.
 
 ## What it does
 
